@@ -111,7 +111,11 @@ public class QuizFragment extends Fragment implements PerguntaAdapter.Listener {
     }
 
     private void iniciarPartida() {
-        Toast.makeText(requireContext(), R.string.em_breve, Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(requireContext(), JogarQuizActivity.class);
+        if (categoriaSelecionada != null) {
+            intent.putExtra(JogarQuizActivity.EXTRA_CATEGORIA, categoriaSelecionada);
+        }
+        startActivity(intent);
     }
 
     @Override

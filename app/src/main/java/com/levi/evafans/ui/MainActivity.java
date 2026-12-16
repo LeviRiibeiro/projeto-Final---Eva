@@ -28,7 +28,7 @@ public class MainActivity extends AppCompatActivity {
 
         // Na rotação, o FragmentManager recria a aba que estava aberta.
         if (savedInstanceState == null) {
-            navegacao.setSelectedItemId(R.id.nav_quiz);
+            navegacao.setSelectedItemId(R.id.nav_inicio);
         }
     }
 
@@ -36,7 +36,13 @@ public class MainActivity extends AppCompatActivity {
         if (idItem == R.id.nav_quiz) {
             return new QuizFragment();
         }
-        return new EmBreveFragment();
+        if (idItem == R.id.nav_ranking) {
+            return new RankingFragment();
+        }
+        if (idItem == R.id.nav_perfil) {
+            return new PerfilFragment();
+        }
+        return new FeedFragment();
     }
 
     private void mostrar(Fragment fragmento) {

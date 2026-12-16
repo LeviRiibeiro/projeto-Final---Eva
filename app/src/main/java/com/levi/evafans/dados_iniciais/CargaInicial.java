@@ -7,6 +7,7 @@ import android.util.Log;
 import com.levi.evafans.data.BancoException;
 import com.levi.evafans.data.PerguntaDao;
 import com.levi.evafans.model.Pergunta;
+import com.levi.evafans.simulacao.SimuladorComunidade;
 
 /**
  * Coloca os dados iniciais no banco uma única vez (primeira abertura do app).
@@ -38,5 +39,6 @@ public final class CargaInicial {
                 Log.e(TAG, "Falha ao carregar perguntas iniciais", e);
             }
         }
+        SimuladorComunidade.semear(context);
     }
 }

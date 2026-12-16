@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fundo"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/eva_roxo"
+        app:navigationIcon="?attr/homeAsUpIndicator"
+        app:title="@string/novo_post"
+        app:titleTextColor="@color/eva_verde" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoTexto"
+            style="@style/CampoEva"
+            android:hint="@string/o_que_esta_pensando"
+            app:counterEnabled="true"
+            app:counterMaxLength="280">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtTexto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:inputType="textMultiLine|textCapSentences"
+                android:minLines="4" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/categoria"
+            android:textColor="@color/texto_secundario" />
+
+        <Spinner
+            android:id="@+id/spnCategoriaPost"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:popupBackground="@color/cartao" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPublicar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="@color/eva_verde"
+            android:text="@string/publicar"
+            android:textColor="@color/eva_roxo_escuro" />
+    </LinearLayout>
+</LinearLayout>
