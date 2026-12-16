@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta inspirada na EVA-01: roxo e verde neon -->
+    <color name="eva_roxo">#4B2A7B</color>
+    <color name="eva_roxo_escuro">#2B1747</color>
+    <color name="eva_verde">#7CFC00</color>
+    <color name="eva_laranja">#FF7A00</color>
+    <color name="fundo">#16101F</color>
+    <color name="cartao">#241A33</color>
+    <color name="texto">#F2F2F2</color>
+    <color name="texto_secundario">#B9AFC9</color>
+    <color name="erro">#FF5252</color>
+    <color name="acerto">#4CAF50</color>
+</resources>

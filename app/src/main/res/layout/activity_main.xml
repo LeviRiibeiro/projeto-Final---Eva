@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fundo"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/eva_roxo"
+        app:title="@string/app_name"
+        app:titleTextColor="@color/eva_verde" />
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/eva_roxo_escuro"
+        app:tabIndicatorColor="@color/eva_verde"
+        app:tabSelectedTextColor="@color/eva_verde"
+        app:tabTextColor="@color/texto_secundario" />
+
+    <TextView
+        android:id="@+id/txtConteudo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:text="@string/em_construcao"
+        android:textColor="@color/texto" />
+</LinearLayout>

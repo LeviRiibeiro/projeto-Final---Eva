@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.EvaFans" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/eva_verde</item>
+        <item name="colorOnPrimary">@color/eva_roxo_escuro</item>
+        <item name="colorSecondary">@color/eva_laranja</item>
+        <item name="android:colorBackground">@color/fundo</item>
+        <item name="colorSurface">@color/cartao</item>
+        <item name="android:statusBarColor">@color/eva_roxo_escuro</item>
+    </style>
+</resources>
