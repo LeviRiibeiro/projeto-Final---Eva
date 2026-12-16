@@ -4,8 +4,67 @@
         <item name="colorPrimary">@color/eva_verde</item>
         <item name="colorOnPrimary">@color/eva_roxo_escuro</item>
         <item name="colorSecondary">@color/eva_laranja</item>
+        <item name="colorAccent">@color/eva_verde</item>
         <item name="android:colorBackground">@color/fundo</item>
         <item name="colorSurface">@color/cartao</item>
+        <item name="colorOnSurface">@color/texto</item>
         <item name="android:statusBarColor">@color/eva_roxo_escuro</item>
+        <item name="android:navigationBarColor">@color/eva_roxo_escuro</item>
+    </style>
+
+    <style name="CampoEva" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="boxStrokeColor">@color/eva_verde</item>
+        <item name="hintTextColor">@color/eva_verde</item>
+    </style>
+
+    <style name="RadioEva">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textColor">@color/texto</item>
+        <item name="buttonTint">@color/eva_verde</item>
+    </style>
+
+    <style name="AlternativaEva" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/texto</item>
+        <item name="android:textSize">15sp</item>
+        <item name="strokeColor">@color/eva_roxo</item>
+        <item name="strokeWidth">2dp</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+
+    <style name="Estatistica">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">4dp</item>
+        <item name="android:background">@drawable/bg_cartao</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">10dp</item>
+    </style>
+
+    <style name="EstatisticaValor">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/texto</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="EstatisticaRotulo">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/texto_secundario</item>
+        <item name="android:textSize">11sp</item>
     </style>
 </resources>

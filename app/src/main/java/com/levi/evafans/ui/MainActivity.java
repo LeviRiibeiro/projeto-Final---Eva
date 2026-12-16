@@ -1,15 +1,15 @@
 package com.levi.evafans.ui;
 
 import android.os.Bundle;
-import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
 
-import com.google.android.material.tabs.TabLayout;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.levi.evafans.R;
 
 /**
- * Tela principal do EvaFans, com as abas Feed e Quiz.
+ * Tela principal: barra de navegação inferior com Início, Quiz, Ranking e Perfil.
  */
 public class MainActivity extends AppCompatActivity {
 
@@ -18,23 +18,28 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        TabLayout tabs = findViewById(R.id.tabs);
-        TextView txtConteudo = findViewById(R.id.txtConteudo);
-
-        tabs.addTab(tabs.newTab().setText(R.string.aba_feed));
-        tabs.addTab(tabs.newTab().setText(R.string.aba_quiz));
-
-        tabs.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
-            @Override
-            public void onTabSelected(TabLayout.Tab tab) {
-                txtConteudo.setText(getString(R.string.em_construcao) + " (" + tab.getText() + ")");
-            }
-
-            @Override
-            public void onTabUnselected(TabLayout.Tab tab) { }
-
-            @Override
-            public void onTabReselected(TabLayout.Tab tab) { }
+        BottomNavigationView navegacao = findViewById(R.id.navegacao);
+        navegacao.setOnItemSelectedListener(item -> {
+            mostrar(criarFragmento(item.getItemId()));
+            return true;
         });
+
+        // Na rotação, o FragmentManager recria a aba que estava aberta.
+        if (savedInstanceState == null) {
+            navegacao.setSelectedItemId(R.id.nav_quiz);
+        }
+    }
+
+    private Fragment criarFragmento(int idItem) {
+        if (idItem == R.id.nav_quiz) {
+            return new QuizFragment();
+        }
+        return new EmBreveFragment();
+    }
+
+    private void mostrar(Fragment fragmento) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.conteudo, fragmento)
+                .commit();
     }
 }

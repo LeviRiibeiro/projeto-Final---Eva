@@ -1,7 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">EvaFans</string>
-    <string name="aba_feed">Feed</string>
+
+    <!-- Navegação -->
+    <string name="aba_inicio">Início</string>
     <string name="aba_quiz">Quiz</string>
-    <string name="em_construcao">Em construção…</string>
+    <string name="aba_ranking">Ranking</string>
+    <string name="aba_perfil">Perfil</string>
+    <string name="em_breve">Em breve por aqui</string>
+
+    <!-- Quiz -->
+    <string name="central_quiz">Central do quiz</string>
+    <string name="perguntas_dos_fas">%1$d perguntas dos fãs</string>
+    <string name="partida_rapida">Partida rápida</string>
+    <string name="todas">Todas</string>
+    <string name="nova_pergunta">Nova pergunta</string>
+    <string name="editar_pergunta">Editar pergunta</string>
+    <string name="lista_vazia_quiz">Nenhuma pergunta nessa categoria ainda. Que tal criar a primeira?</string>
+    <string name="por_autor">por %1$s</string>
+
+    <!-- Formulário -->
+    <string name="enunciado">Enunciado</string>
+    <string name="alternativa_a">Alternativa A</string>
+    <string name="alternativa_b">Alternativa B</string>
+    <string name="alternativa_c">Alternativa C</string>
+    <string name="alternativa_d">Alternativa D</string>
+    <string name="qual_correta">Qual alternativa é a correta?</string>
+    <string name="categoria">Categoria</string>
+    <string name="dificuldade">Dificuldade</string>
+    <string name="seu_apelido">Seu apelido</string>
+    <string name="salvar">Salvar</string>
+    <string name="excluir">Excluir</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="pergunta_salva">Pergunta salva</string>
+    <string name="pergunta_atualizada">Pergunta atualizada</string>
+    <string name="pergunta_excluida">Pergunta excluída</string>
+    <string name="pergunta_nao_encontrada">Essa pergunta não existe mais.</string>
+    <string name="confirmar_exclusao_titulo">Excluir pergunta?</string>
+    <string name="confirmar_exclusao_msg">Essa pergunta sai do quiz para todos. Não dá para desfazer.</string>
+    <string name="facil">Fácil</string>
+    <string name="medio">Médio</string>
+    <string name="dificil">Difícil</string>
+
+    <!-- Partida -->
+    <string name="proxima">Próxima</string>
+    <string name="ver_resultado">Ver resultado</string>
+    <string name="jogar_de_novo">Jogar de novo</string>
+    <string name="voltar">Voltar</string>
+    <string name="cabecalho_partida">%1$s · %2$d de %3$d</string>
+    <string name="placar">Pontos: %1$d · Sequência: %2$d</string>
+    <string name="acertou">Acertou! +%1$d pontos</string>
+    <string name="acertou_simples">Acertou!</string>
+    <string name="errou">Errou! A resposta é %1$s</string>
+    <string name="resultado_titulo_bom">Piloto de elite!</string>
+    <string name="resultado_titulo_medio">Boa sincronização!</string>
+    <string name="resultado_titulo_ruim">Volte ao treinamento!</string>
+    <string name="resultado_acertos">%1$d de %2$d acertos · %3$d pontos</string>
+    <string name="resultado_xp">+%1$d XP · Nível %2$d (%3$s)</string>
+    <string name="sem_perguntas_categoria">Ainda não há perguntas nessa categoria.</string>
+
+    <!-- Feed -->
+    <string name="comunidade">Comunidade EvaFans</string>
+    <string name="membros_online">%1$d membros · %2$d online agora</string>
+    <string name="novos_posts">↑ %1$d novos posts</string>
+    <string name="destaque">★ Destaque</string>
+    <string name="publicar">Publicar</string>
+    <string name="novo_post">Novo post</string>
+    <string name="o_que_esta_pensando">No que você está pensando?</string>
+    <string name="post_publicado">Post publicado</string>
+    <string name="post_vazio">Escreva alguma coisa antes de publicar.</string>
+    <string name="post_longo">O post pode ter no máximo 280 caracteres.</string>
+    <string name="nivel_curto">Nv %1$d</string>
+    <string name="tempo_categoria">%1$s · %2$s</string>
+
+    <!-- Ranking e perfil -->
+    <string name="ranking_titulo">Ranking da comunidade</string>
+    <string name="ranking_sub">Quem mais pontuou no quiz</string>
+    <string name="xp_valor">%1$d XP</string>
+    <string name="nivel_titulo">Nível %1$d · %2$s</string>
+    <string name="progresso_nivel">%1$d%% até o próximo nível</string>
+    <string name="partidas">partidas</string>
+    <string name="acertos">acertos</string>
+    <string name="posicao">posição</string>
+    <string name="editar_perfil">Editar perfil</string>
+    <string name="personagem_favorito">Personagem favorito</string>
+    <string name="favorito">Favorito: %1$s</string>
+    <string name="perfil_salvo">Perfil atualizado</string>
+    <string name="voce">você</string>
+    <string name="aviso_simulado">Os outros membros desta comunidade são simulados no próprio aparelho.</string>
+
+    <string-array name="dificuldades">
+        <item>Fácil</item>
+        <item>Médio</item>
+        <item>Difícil</item>
+    </string-array>
 </resources>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fundo"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/eva_roxo"
+        app:navigationIcon="?attr/homeAsUpIndicator"
+        app:titleTextColor="@color/eva_verde" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/campoEnunciado"
+                style="@style/CampoEva"
+                android:hint="@string/enunciado"
+                app:counterEnabled="true"
+                app:counterMaxLength="200">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtEnunciado"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:minLines="2" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/campoA"
+                style="@style/CampoEva"
+                android:hint="@string/alternativa_a">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtA"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapSentences" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/campoB"
+                style="@style/CampoEva"
+                android:hint="@string/alternativa_b">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtB"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapSentences" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/campoC"
+                style="@style/CampoEva"
+                android:hint="@string/alternativa_c">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtC"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapSentences" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/campoD"
+                style="@style/CampoEva"
+                android:hint="@string/alternativa_d">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtD"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapSentences" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/txtCorreta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/qual_correta"
+                android:textColor="@color/texto_secundario" />
+
+            <RadioGroup
+                android:id="@+id/grupoCorreta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton android:id="@+id/radioA" style="@style/RadioEva" android:text="A" />
+                <RadioButton android:id="@+id/radioB" style="@style/RadioEva" android:text="B" />
+                <RadioButton android:id="@+id/radioC" style="@style/RadioEva" android:text="C" />
+                <RadioButton android:id="@+id/radioD" style="@style/RadioEva" android:text="D" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/categoria"
+                android:textColor="@color/texto_secundario" />
+
+            <Spinner
+                android:id="@+id/spnCategoria"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:popupBackground="@color/cartao" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/dificuldade"
+                android:textColor="@color/texto_secundario" />
+
+            <Spinner
+                android:id="@+id/spnDificuldade"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:entries="@array/dificuldades"
+                android:popupBackground="@color/cartao" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/campoAutor"
+                style="@style/CampoEva"
+                android:hint="@string/seu_apelido">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtAutor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSalvar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:backgroundTint="@color/eva_verde"
+                android:text="@string/salvar"
+                android:textColor="@color/eva_roxo_escuro" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnExcluir"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/excluir"
+                android:textColor="@color/erro"
+                android:visibility="gone"
+                app:icon="@drawable/ic_excluir"
+                app:iconTint="@color/erro"
+                app:strokeColor="@color/erro" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

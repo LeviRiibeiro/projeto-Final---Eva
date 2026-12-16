@@ -6,28 +6,20 @@
     android:background="@color/fundo"
     android:orientation="vertical">
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
+    <FrameLayout
+        android:id="@+id/conteudo"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="@color/eva_roxo"
-        app:title="@string/app_name"
-        app:titleTextColor="@color/eva_verde" />
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
-    <com.google.android.material.tabs.TabLayout
-        android:id="@+id/tabs"
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/navegacao"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/eva_roxo_escuro"
-        app:tabIndicatorColor="@color/eva_verde"
-        app:tabSelectedTextColor="@color/eva_verde"
-        app:tabTextColor="@color/texto_secundario" />
-
-    <TextView
-        android:id="@+id/txtConteudo"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:text="@string/em_construcao"
-        android:textColor="@color/texto" />
+        app:itemIconTint="@color/cor_navegacao"
+        app:itemTextColor="@color/cor_navegacao"
+        app:itemActiveIndicatorStyle="@null"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/menu_navegacao" />
 </LinearLayout>
