@@ -7,6 +7,7 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.levi.evafans.R;
+import com.levi.evafans.dados_iniciais.CargaInicial;
 
 /**
  * Tela principal: barra de navegação inferior com Início, Quiz, Ranking e Perfil.
@@ -17,6 +18,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        CargaInicial.executar(this);
 
         BottomNavigationView navegacao = findViewById(R.id.navegacao);
         navegacao.setOnItemSelectedListener(item -> {
