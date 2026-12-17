@@ -43,7 +43,114 @@ public final class ConteudoSimulado {
         l.add(new Membro("kensuke_a", "Kensuke", "avatar_kensuke", 1290, true));
         l.add(new Membro("rei00", "Rei", "avatar_rei", 980, true));
         l.add(new Membro("toji_suzu", "Toji", "avatar_toji", 640, true));
+        l.add(new Membro("mari_makinami", "Mari", "avatar_mari", 2650, true));
+        l.add(new Membro("ryoji_kaji", "Kaji", "avatar_kaji", 1980, true));
+        l.add(new Membro("fuyutsuki_k", "Fuyutsuki", "avatar_fuyutsuki", 3700, true));
+        l.add(new Membro("makoto_hyuga", "Hyuga", "avatar_hyuga", 1150, true));
+        l.add(new Membro("shigeru_aoba", "Aoba", "avatar_aoba", 1080, true));
+        l.add(new Membro("hikari_h", "Hikari", "avatar_hikari", 860, true));
+        l.add(new Membro("pen_pen", "Pen Pen", "avatar_penpen", 420, true));
+        l.add(new Membro("sachiel", "Sachiel", "avatar_anjo", 300, true));
+        l.add(new Membro("ramiel", "Ramiel", "avatar_anjo", 300, true));
+        l.add(new Membro("israfel", "Israfel", "avatar_anjo", 300, true));
+        l.add(new Membro("leliel", "Leliel", "avatar_anjo", 300, true));
+        l.add(new Membro("zeruel", "Zeruel", "avatar_anjo", 300, true));
+        l.add(new Membro("arael", "Arael", "avatar_anjo", 300, true));
         return l;
+    }
+
+    /** Apelidos dos Anjos, que postam no alfabeto enoquiano. */
+    public static final String[] ANJOS = {"sachiel", "ramiel", "israfel", "leliel", "zeruel", "arael"};
+
+    /**
+     * Função do membro na história. Membros sem função mostram a patente do nível.
+     *
+     * @param apelido apelido do membro
+     * @return a função, ou null se o membro não tiver uma
+     */
+    public static String funcao(String apelido) {
+        if (apelido == null) return null;
+        switch (apelido) {
+            case "gendo_ikari": return "Comandante da NERV";
+            case "fuyutsuki_k": return "Subcomandante da NERV";
+            case "misato_k": return "Diretora de Operações";
+            case "ritsuko_dr": return "Cientista-chefe";
+            case "maya_ibuki": return "Técnica do MAGI";
+            case "makoto_hyuga": return "Operador da ponte";
+            case "shigeru_aoba": return "Operador da ponte";
+            case "ryoji_kaji": return "Agente especial";
+            case "shinji_01": return "Piloto da Unidade 01";
+            case "asuka02": return "Piloto da Unidade 02";
+            case "rei00": return "Piloto da Unidade 00";
+            case "mari_makinami": return "Piloto da Unidade 08";
+            case "kaworu_n": return "Quinta Criança";
+            case "toji_suzu": return "Quarta Criança";
+            case "hikari_h": return "Representante da turma";
+            case "pen_pen": return "Mascote oficial";
+            case "sachiel": return "3º Anjo";
+            case "ramiel": return "5º Anjo";
+            case "israfel": return "7º Anjo";
+            case "leliel": return "12º Anjo";
+            case "zeruel": return "14º Anjo";
+            case "arael": return "15º Anjo";
+            default: return null;
+        }
+    }
+
+    /** @return true se o membro for um Anjo */
+    public static boolean ehAnjo(String apelido) {
+        for (String a : ANJOS) {
+            if (a.equals(apelido)) return true;
+        }
+        return false;
+    }
+
+    /** @return posts com as fotos da segunda leva */
+    public static List<ModeloPost> postsComImagemExtra() {
+        List<ModeloPost> l = new ArrayList<>();
+        l.add(new ModeloPost("misato_k", "Quando alguém mexe na minha cerveja da geladeira 😤🍺", "post_misato_brava", "Memes", false));
+        l.add(new ModeloPost("gendo_ikari", "Quando o relatório do quiz chega atrasado. 🕶️", "post_gendo_oculos", "Memes", true));
+        l.add(new ModeloPost("mari_makinami", "Vista de cabeça pra baixo é sempre mais divertida 🙃💗", "post_mari_cabeca_baixo", "Fanart", false));
+        l.add(new ModeloPost("ryoji_kaji", "Noite tranquila em Tokyo-3. Ou quase 🌃", "post_kaji_noite", "Geral", false));
+        l.add(new ModeloPost("mari_makinami", "Modo batalha ativado! Quem vem comigo? ⚔️", "post_mari_batalha", "Fanart", false));
+        l.add(new ModeloPost("hikari_h", "Foto da turma! Até o Toji ficou parado pra foto 📸", "post_turma_escola", "Geral", true));
+        l.add(new ModeloPost("kensuke_a", "Wallpaper com os pilotos. Qual é o seu favorito? 🤖", "post_pilotos_banner", "Fanart", false));
+        l.add(new ModeloPost("kensuke_a", "Mural gigante com a tripulação toda. Contei 18 pessoas 👀", "post_mural_wille", "Fanart", false));
+        l.add(new ModeloPost("maya_ibuki", "Cabine pronta pro teste de hoje 🚀", "post_piloto_cabine", "Geral", false));
+        l.add(new ModeloPost("toji_suzu", "Foto nova de perfil, ficou braba? 😎", "post_toji_jaqueta", "Geral", false));
+        l.add(new ModeloPost("mari_makinami", "Ajustando os óculos antes da missão 👓", "post_mari_oculos", "Fanart", false));
+        l.add(new ModeloPost("shinji_01", "Domingo, fone de ouvido e mais nada 🎧", "post_shinji_cama", "Geral", false));
+        l.add(new ModeloPost("ritsuko_dr", "Jaleco novo, mesmo laboratório ☕", "post_ritsuko_jaleco", "Geral", false));
+        l.add(new ModeloPost("makoto_hyuga", "Tripulação sempre de bom humor 😄", "post_tripulante_wille", "Geral", false));
+        l.add(new ModeloPost("kensuke_a", "Dia de céu azul, dia de filmar 📹☁️", "post_kensuke_ceu", "Geral", false));
+        l.add(new ModeloPost("gendo_ikari", "Uma lembrança. 🕶️", "post_gendo_yui", "Geral", false));
+        l.add(new ModeloPost("ritsuko_dr", "Pausa pro café. Não me perguntem do MAGI agora 😏☕", "post_ritsuko_oculos", "Geral", false));
+        l.add(new ModeloPost("maya_ibuki", "A senpai em foto de arquivo. Elegância 💕", "post_ritsuko_sentada", "Fanart", false));
+        l.add(new ModeloPost("makoto_hyuga", "Intervalo na ponte = revista em dia 📰😁", "post_hyuga_revista", "Memes", false));
+        return l;
+    }
+
+    /** @return mensagens dos Anjos (o texto é mostrado no alfabeto enoquiano) */
+    public static List<ModeloPost> postsDosAnjos() {
+        List<ModeloPost> l = new ArrayList<>();
+        a(l, "sachiel", "EU VI A CIDADE");
+        a(l, "sachiel", "ONDE ESTA ADAO");
+        a(l, "sachiel", "LILIM");
+        a(l, "ramiel", "LUZ AZUL");
+        a(l, "ramiel", "O ESCUDO NAO CAI");
+        a(l, "israfel", "NOS DOIS SOMOS UM");
+        a(l, "israfel", "SINCRONIA");
+        a(l, "leliel", "A SOMBRA E INFINITA");
+        a(l, "leliel", "CAIAM NO MAR DE DIRAC");
+        a(l, "zeruel", "EU SOU A FORCA");
+        a(l, "zeruel", "ABRAM O PORTAO");
+        a(l, "arael", "EU VEJO SEU CORACAO");
+        a(l, "arael", "A LUZ E MINHA");
+        return l;
+    }
+
+    private static void a(List<ModeloPost> l, String anjo, String mensagem) {
+        l.add(new ModeloPost(anjo, Enoquiano.PREFIXO + mensagem, null, "Teorias", false));
     }
 
     /** @return posts com imagem que formam o feed inicial */

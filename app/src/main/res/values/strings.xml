@@ -63,6 +63,8 @@
     <string name="comunidade">Comunidade EvaFans</string>
     <string name="membros_online">%1$d membros · %2$d online agora</string>
     <string name="novos_posts">↑ %1$d novos posts</string>
+    <string name="traducao">Tradução: %1$s</string>
+    <string name="toque_traduzir">Toque para traduzir</string>
     <string name="destaque">★ Destaque</string>
     <string name="publicar">Publicar</string>
     <string name="novo_post">Novo post</string>

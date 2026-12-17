@@ -1,6 +1,11 @@
 package com.levi.evafans.ui;
 
+import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.ImageSpan;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,6 +19,7 @@ import com.levi.evafans.R;
 import com.levi.evafans.model.Membro;
 import com.levi.evafans.model.Post;
 import com.levi.evafans.quiz.CalculadoraNivel;
+import com.levi.evafans.simulacao.Enoquiano;
 import com.levi.evafans.util.TempoRelativo;
 
 import java.util.ArrayList;
@@ -36,6 +42,7 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.ViewHolder> {
     private final List<Post> posts = new ArrayList<>();
     private final Map<String, Membro> membros = new HashMap<>();
     private final Set<Long> curtidos;
+    private final Set<Long> traduzidos = new HashSet<>();
     private final Listener listener;
 
     /**
@@ -74,7 +81,14 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.ViewHolder> {
         h.txtNivel.setText(h.itemView.getContext().getString(R.string.nivel_curto, nivel));
         h.txtTempo.setText(h.itemView.getContext().getString(R.string.tempo_categoria,
                 TempoRelativo.formatar(p.getCriadoEm(), System.currentTimeMillis()), p.getCategoria()));
-        h.txtTexto.setText(p.getTexto());
+        Patentes.aplicarArcoIris(h.txtPatente, Patentes.texto(p.getAutor(), autor == null ? 0 : autor.getXp()));
+        if (Enoquiano.ehEnoquiano(p.getTexto())) {
+            mostrarEnoquiano(h, p);
+        } else {
+            h.txtTexto.setText(p.getTexto());
+            h.txtTexto.setOnClickListener(null);
+            h.txtTexto.setClickable(false);
+        }
         h.txtDestaque.setVisibility(p.isDestaque() ? View.VISIBLE : View.GONE);
         h.cartao.setBackgroundResource(p.isDestaque() ? R.drawable.bg_cartao_destaque : R.drawable.bg_cartao);
 
@@ -97,6 +111,42 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.ViewHolder> {
         });
     }
 
+    /** Mostra a mensagem de um Anjo em letras enoquianas; um toque mostra a tradução. */
+    private void mostrarEnoquiano(ViewHolder h, Post p) {
+        Context ctx = h.itemView.getContext();
+        String mensagem = Enoquiano.mensagem(p.getTexto());
+        if (traduzidos.contains(p.getId())) {
+            h.txtTexto.setText(ctx.getString(R.string.traducao, mensagem));
+        } else {
+            SpannableStringBuilder sb = new SpannableStringBuilder();
+            int altura = (int) (h.txtTexto.getTextSize() * 1.5f);
+            for (char c : mensagem.toCharArray()) {
+                String nome = Enoquiano.drawableDaLetra(c);
+                if (nome == null) {
+                    sb.append(c == ' ' ? "   " : "");
+                    continue;
+                }
+                Drawable d = ctx.getDrawable(Avatares.idDrawable(ctx, nome, R.drawable.eno_a));
+                int largura = d.getIntrinsicHeight() == 0 ? altura
+                        : altura * d.getIntrinsicWidth() / d.getIntrinsicHeight();
+                d.setBounds(0, 0, largura, altura);
+                int inicio = sb.length();
+                sb.append("\u00A0");
+                sb.setSpan(new ImageSpan(d, ImageSpan.ALIGN_BOTTOM), inicio, sb.length(),
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                sb.append(" ");
+            }
+            sb.append("\n").append(ctx.getString(R.string.toque_traduzir));
+            h.txtTexto.setText(sb);
+        }
+        h.txtTexto.setOnClickListener(v -> {
+            if (!traduzidos.add(p.getId())) {
+                traduzidos.remove(p.getId());
+            }
+            notifyItemChanged(h.getBindingAdapterPosition());
+        });
+    }
+
     @Override
     public int getItemCount() {
         return posts.size();
@@ -104,7 +154,7 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.ViewHolder> {
 
     static class ViewHolder extends RecyclerView.ViewHolder {
         final View cartao, avatar, btnCurtir;
-        final TextView txtDestaque, txtAutor, txtNivel, txtTempo, txtTexto, txtCurtidas;
+        final TextView txtDestaque, txtAutor, txtNivel, txtTempo, txtTexto, txtCurtidas, txtPatente;
         final ImageView imgPost, icCurtir;
 
         ViewHolder(View v) {
@@ -118,6 +168,7 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.ViewHolder> {
             txtTempo = v.findViewById(R.id.txtTempo);
             txtTexto = v.findViewById(R.id.txtTexto);
             txtCurtidas = v.findViewById(R.id.txtCurtidas);
+            txtPatente = v.findViewById(R.id.txtPatente);
             imgPost = v.findViewById(R.id.imgPost);
             icCurtir = v.findViewById(R.id.icCurtir);
         }

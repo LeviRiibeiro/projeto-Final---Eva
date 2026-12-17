@@ -14,7 +14,10 @@ import com.levi.evafans.model.Post;
 import com.levi.evafans.util.Sessao;
 import com.levi.evafans.validacao.ValidadorPergunta;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.Random;
 
 /**
@@ -28,6 +31,8 @@ public final class SimuladorComunidade {
     private static final String ARQUIVO = "evafans_simulacao";
     private static final String CHAVE_SEMEADO = "semeado_v1";
     private static final String CHAVE_ULTIMA = "ultima_simulacao";
+    private static final String CHAVE_EXTRA = "conteudo_v2";
+    private static final int POSTS_GERADOS = 1000;
 
     private static final long MINUTO = 60_000L;
     private static final long INTERVALO_POST = 12 * MINUTO;
@@ -47,6 +52,7 @@ public final class SimuladorComunidade {
     public static void semear(Context context) {
         SharedPreferences prefs = prefs(context);
         if (prefs.getBoolean(CHAVE_SEMEADO, false)) {
+            semearExtra(context);
             return;
         }
         try {
@@ -86,6 +92,56 @@ public final class SimuladorComunidade {
             prefs.edit().putBoolean(CHAVE_SEMEADO, true).putLong(CHAVE_ULTIMA, agora).apply();
         } catch (BancoException e) {
             Log.e(TAG, "Falha ao criar a comunidade inicial", e);
+        }
+        semearExtra(context);
+    }
+
+    /**
+     * Segunda leva de conteúdo: novos membros, novas fotos, posts dos Anjos e
+     * mil posts gerados, espalhados pelos últimos 30 dias. Roda uma única vez.
+     *
+     * @param context contexto do app
+     */
+    public static void semearExtra(Context context) {
+        SharedPreferences prefs = prefs(context);
+        if (prefs.getBoolean(CHAVE_EXTRA, false)) {
+            return;
+        }
+        try {
+            MembroDao membros = new MembroDao(context);
+            for (Membro m : ConteudoSimulado.membros()) {
+                membros.inserirSeNaoExistir(m);
+            }
+            long agora = System.currentTimeMillis();
+            long janela = 30L * 24 * 60 * MINUTO;
+            List<Post> novos = new ArrayList<>();
+            Set<String> usados = new HashSet<>();
+            int tentativas = 0;
+            while (novos.size() < POSTS_GERADOS && tentativas < POSTS_GERADOS * 5) {
+                tentativas++;
+                ConteudoSimulado.ModeloPost modelo = GeradorPosts.gerar(aleatorio);
+                if (usados.add(modelo.apelido + modelo.texto)) {
+                    Post p = criarPost(modelo, agora - 10 * MINUTO - (long) (aleatorio.nextDouble() * janela));
+                    p.setCurtidas(aleatorio.nextInt(60));
+                    novos.add(p);
+                }
+            }
+            List<ConteudoSimulado.ModeloPost> fotos = ConteudoSimulado.postsComImagemExtra();
+            for (int i = 0; i < fotos.size(); i++) {
+                ConteudoSimulado.ModeloPost modelo = fotos.get(i);
+                Post p = criarPost(modelo, agora - 3 * MINUTO - i * 95 * MINUTO - aleatorio.nextInt((int) (30 * MINUTO)));
+                p.setCurtidas(10 + aleatorio.nextInt(modelo.destaque ? 120 : 70));
+                novos.add(p);
+            }
+            for (ConteudoSimulado.ModeloPost modelo : ConteudoSimulado.postsDosAnjos()) {
+                Post p = criarPost(modelo, agora - 20 * MINUTO - (long) (aleatorio.nextDouble() * 7 * 24 * 60 * MINUTO));
+                p.setCurtidas(aleatorio.nextInt(25));
+                novos.add(p);
+            }
+            new PostDao(context).inserirVarios(novos);
+            prefs.edit().putBoolean(CHAVE_EXTRA, true).apply();
+        } catch (BancoException e) {
+            Log.e(TAG, "Falha ao criar a segunda leva de conteúdo", e);
         }
     }
 
@@ -164,8 +220,16 @@ public final class SimuladorComunidade {
     }
 
     private static ConteudoSimulado.ModeloPost sortearTexto() {
-        List<ConteudoSimulado.ModeloPost> textos = ConteudoSimulado.postsDeTexto();
-        return textos.get(aleatorio.nextInt(textos.size()));
+        int sorteio = aleatorio.nextInt(10);
+        if (sorteio == 0) {
+            List<ConteudoSimulado.ModeloPost> anjos = ConteudoSimulado.postsDosAnjos();
+            return anjos.get(aleatorio.nextInt(anjos.size()));
+        }
+        if (sorteio < 4) {
+            List<ConteudoSimulado.ModeloPost> textos = ConteudoSimulado.postsDeTexto();
+            return textos.get(aleatorio.nextInt(textos.size()));
+        }
+        return GeradorPosts.gerar(aleatorio);
     }
 
     private static Post criarPost(ConteudoSimulado.ModeloPost modelo, long momento) {

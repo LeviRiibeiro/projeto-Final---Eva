@@ -66,6 +66,13 @@ Para o feed parecer vivo mesmo sem servidor, o app tem **membros simulados** (mi
 
 Os textos desses posts são originais, escritos no jeito de cada personagem. A tela de perfil avisa que os outros membros são simulados.
 
+Detalhes da simulação:
+
+- **27 membros:** pilotos, equipe da NERV, colegas de escola, o Pen Pen e seis Anjos.
+- **Mais de mil posts:** `GeradorPosts` combina 50 assuntos da série com frases no estilo de cada membro (3.450 combinações), espalhadas pelos últimos 30 dias.
+- **Função ou patente:** cada post mostra, no canto superior direito, a função do membro (por exemplo "Comandante da NERV") ou, se ele não tiver uma, a patente do seu nível, em degradê de arco-íris (`Patentes`).
+- **Anjos em enoquiano:** os Anjos postam com as letras do alfabeto enoquiano (`Enoquiano`, imagens em `drawable-nodpi/eno_*.png`). Um toque no post mostra a tradução.
+
 ## Matriz de rastreabilidade
 
 | Requisito | Classes principais | Testes JUnit |
@@ -99,5 +106,6 @@ _A preencher com um defeito real encontrado durante os testes: sintoma, onde est
 ## Créditos
 
 - Imagens dos posts: Neon Genesis Evangelion © Khara / Gainax, usadas sem fins comerciais neste projeto acadêmico. A fanart do Kaworu é de @aDistracion e a fanart do Gendo é de autoria desconhecida.
+- Letras do alfabeto enoquiano recortadas de uma tabela de referência enviada pelo autor.
 - Ícone do app: máscara do Anjo Sachiel, de Neon Genesis Evangelion © Khara / Gainax.
 - Avatares, ícones das telas, banner e cores do app são originais.

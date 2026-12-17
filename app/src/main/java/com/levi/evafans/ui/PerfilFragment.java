@@ -77,6 +77,7 @@ public class PerfilFragment extends Fragment {
 
             Avatares.aplicar(v.findViewById(R.id.avatarPerfil), apelido, eu);
             ((TextView) v.findViewById(R.id.txtApelidoPerfil)).setText(apelido);
+            Patentes.aplicarArcoIris(v.findViewById(R.id.txtPatentePerfil), Patentes.texto(apelido, eu.getXp()));
             String favorito = eu.getPersonagemFavorito() == null || eu.getPersonagemFavorito().isEmpty()
                     ? "?" : eu.getPersonagemFavorito();
             ((TextView) v.findViewById(R.id.txtFavorito)).setText(getString(R.string.favorito, favorito));

@@ -6,6 +6,7 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.SQLException;
+import android.database.sqlite.SQLiteDatabase;
 import android.util.Log;
 
 import com.levi.evafans.model.Post;
@@ -19,6 +20,8 @@ import java.util.List;
 public class PostDao {
 
     private static final String TAG = "PostDao";
+    /** Quantos posts o feed mostra de cada vez. */
+    public static final int LIMITE_FEED = 300;
     private final EvaDbHelper helper;
 
     /** @param context contexto usado para abrir o banco */
@@ -54,6 +57,25 @@ public class PostDao {
     }
 
     /**
+     * Publica vários posts de uma vez, numa única transação (bem mais rápido).
+     *
+     * @param lista posts a publicar
+     * @throws BancoException se a gravação falhar; nesse caso nenhum post é salvo
+     */
+    public void inserirVarios(List<Post> lista) throws BancoException {
+        SQLiteDatabase db = helper.getWritableDatabase();
+        db.beginTransaction();
+        try {
+            for (Post post : lista) {
+                inserir(post);
+            }
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
+
+    /**
      * Lista o feed, do post mais recente para o mais antigo.
      *
      * @param categoria categoria para filtrar, ou null para todas
@@ -65,7 +87,7 @@ public class PostDao {
         String[] args = categoria == null ? null : new String[]{categoria};
         List<Post> lista = new ArrayList<>();
         try (Cursor c = helper.getReadableDatabase().query(TABELA_POSTS, null, where, args,
-                null, null, COL_CRIADO_EM + " DESC")) {
+                null, null, COL_CRIADO_EM + " DESC", String.valueOf(LIMITE_FEED))) {
             while (c.moveToNext()) {
                 lista.add(deCursor(c));
             }

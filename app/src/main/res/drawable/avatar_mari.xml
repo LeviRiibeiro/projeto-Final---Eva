@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avatar original (forma geométrica), sem desenho de personagem -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp"
+    android:viewportWidth="100" android:viewportHeight="100">
+    <path android:fillColor="#5A1E3C" android:strokeColor="#FF6FB5" android:strokeWidth="4" android:pathData="M50,4 a46,46 0 1,1 0,92 a46,46 0 1,1 0,-92z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FFB3D9" android:strokeAlpha="0.6" android:strokeWidth="3" android:pathData="M22,50 h56 M50,22 v56 M30,30 L70,70 M70,30 L30,70"/>
+</vector>

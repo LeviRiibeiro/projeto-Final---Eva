@@ -49,7 +49,8 @@ public class RankingAdapter extends RecyclerView.Adapter<RankingAdapter.ViewHold
         h.txtApelido.setText(apelido);
         h.txtApelido.setTextColor(h.itemView.getContext().getColor(souEu ? R.color.eva_verde : R.color.texto));
         int nivel = CalculadoraNivel.nivel(m.getXp());
-        h.txtTitulo.setText(h.itemView.getContext().getString(R.string.nivel_titulo, nivel, CalculadoraNivel.titulo(nivel)));
+        h.txtTitulo.setText(h.itemView.getContext().getString(R.string.nivel_titulo, nivel,
+                Patentes.texto(m.getApelido(), m.getXp())));
         h.txtXp.setText(h.itemView.getContext().getString(R.string.xp_valor, m.getXp()));
         h.linha.setBackgroundResource(souEu ? R.drawable.bg_cartao_destaque : R.drawable.bg_cartao);
     }
