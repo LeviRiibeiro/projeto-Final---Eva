@@ -88,6 +88,10 @@ Detalhes da simulação:
 
 São 23 testes unitários em `app/src/test`.
 
+## Baixar o APK
+
+O APK de depuração está em [`apk/EvaFans.apk`](apk/EvaFans.apk). Baixe pelo celular, permita a instalação de fontes desconhecidas e instale. Funciona no Android 7.0 ou superior.
+
 ## Como rodar
 
 1. Clone o repositório e abra a pasta no **Android Studio** (File → Open).
