@@ -130,6 +130,26 @@ public final class ConteudoSimulado {
         return l;
     }
 
+    /** @return posts com as fotos da terceira leva */
+    public static List<ModeloPost> postsComImagemTerceira() {
+        List<ModeloPost> l = new ArrayList<>();
+        l.add(new ModeloPost("makoto_hyuga", "Cara de quem não dormiu depois do turno duplo 😴", "post3_tripulante_cansado", "Memes", false));
+        l.add(new ModeloPost("shigeru_aoba", "O Hyuga quando o MAGI dá alerta vermelho 😱", "post3_hyuga_panico", "Memes", false));
+        l.add(new ModeloPost("maya_ibuki", "Arte linda da equipe voltando pra casa de trem 🚃💜", "post3_equipe_trem", "Fanart", false));
+        l.add(new ModeloPost("maya_ibuki", "Eu e a senpai no turno da noite ☕💕", "post3_ritsuko_maya", "Geral", true));
+        l.add(new ModeloPost("ritsuko_dr", "Exame de sincronização concluído. Ele aguentou bem. 🔬", "post3_ritsuko_shinji", "Geral", false));
+        l.add(new ModeloPost("misato_k", "Noite de bar com a Ritsuko. Ela fingiu que não queria vir 🍸", "post3_bar_ritsuko_misato", "Geral", false));
+        l.add(new ModeloPost("misato_k", "Dia de piscina na NERV? Ninguém me avisou 😑", "post3_piscina_nerv", "Memes", false));
+        l.add(new ModeloPost("misato_k", "Sexta-feira oficial começou 🍺🍺🍺", "post3_misato_cerveja", "Memes", true));
+        l.add(new ModeloPost("kensuke_a", "Esse meme me pegou 😭 (via @nervcentral)", "post3_meme_gendo", "Memes", false));
+        l.add(new ModeloPost("shinji_01", "Ela parece brava, mas eu sei que não é 💜", "post3_unidade01", "Fanart", false));
+        l.add(new ModeloPost("kaworu_n", "Uma visita ao Terminal Dogma ✨", "post3_terminal_dogma", "Teorias", false));
+        l.add(new ModeloPost("kaworu_n", "Lilith. Tudo começa aqui. 🔴", "post3_lilith", "Teorias", true));
+        l.add(new ModeloPost("toji_suzu", "Educação física e o Shinji olhando pro nada 😂", "post3_educacao_fisica", "Memes", false));
+        l.add(new ModeloPost("kaworu_n", "Pronto para a sincronia dupla 🎹", "post3_kaworu_shinji", "Fanart", false));
+        return l;
+    }
+
     /** @return mensagens dos Anjos (o texto é mostrado no alfabeto enoquiano) */
     public static List<ModeloPost> postsDosAnjos() {
         List<ModeloPost> l = new ArrayList<>();

@@ -32,6 +32,7 @@ public final class SimuladorComunidade {
     private static final String CHAVE_SEMEADO = "semeado_v1";
     private static final String CHAVE_ULTIMA = "ultima_simulacao";
     private static final String CHAVE_EXTRA = "conteudo_v2";
+    private static final String CHAVE_TERCEIRA = "conteudo_v3";
     private static final int POSTS_GERADOS = 1000;
 
     private static final long MINUTO = 60_000L;
@@ -105,6 +106,7 @@ public final class SimuladorComunidade {
     public static void semearExtra(Context context) {
         SharedPreferences prefs = prefs(context);
         if (prefs.getBoolean(CHAVE_EXTRA, false)) {
+            semearTerceira(context);
             return;
         }
         try {
@@ -142,6 +144,34 @@ public final class SimuladorComunidade {
             prefs.edit().putBoolean(CHAVE_EXTRA, true).apply();
         } catch (BancoException e) {
             Log.e(TAG, "Falha ao criar a segunda leva de conteúdo", e);
+        }
+        semearTerceira(context);
+    }
+
+    /**
+     * Terceira leva: mais fotos dos membros, publicadas nas últimas horas. Roda uma única vez.
+     *
+     * @param context contexto do app
+     */
+    public static void semearTerceira(Context context) {
+        SharedPreferences prefs = prefs(context);
+        if (prefs.getBoolean(CHAVE_TERCEIRA, false)) {
+            return;
+        }
+        try {
+            long agora = System.currentTimeMillis();
+            List<Post> novos = new ArrayList<>();
+            List<ConteudoSimulado.ModeloPost> fotos = ConteudoSimulado.postsComImagemTerceira();
+            for (int i = 0; i < fotos.size(); i++) {
+                ConteudoSimulado.ModeloPost modelo = fotos.get(i);
+                Post p = criarPost(modelo, agora - 2 * MINUTO - i * 40 * MINUTO - aleatorio.nextInt((int) (15 * MINUTO)));
+                p.setCurtidas(5 + aleatorio.nextInt(modelo.destaque ? 150 : 80));
+                novos.add(p);
+            }
+            new PostDao(context).inserirVarios(novos);
+            prefs.edit().putBoolean(CHAVE_TERCEIRA, true).apply();
+        } catch (BancoException e) {
+            Log.e(TAG, "Falha ao criar a terceira leva de conteúdo", e);
         }
     }
 
