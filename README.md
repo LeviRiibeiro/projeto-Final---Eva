@@ -1,6 +1,6 @@
 # EvaFans
 
-Comunidade para fãs de **Neon Genesis Evangelion**, no estilo do Amino: feed de posts, perfil com nível e título, ranking e um **quiz** em que os próprios fãs cadastram as perguntas.
+Comunidade para fãs de **Neon Genesis Evangelion**, no estilo do Amino: feed de posts com fotos, perfil com nível e título, ranking e um **quiz** em que os próprios fãs cadastram as perguntas.
 
 - **Aluno:** Levi Ribeiro da Cruz
 - **Turma:** Programação de Aplicativos – Noite (101662)
@@ -21,6 +21,82 @@ O app funciona offline: todos os dados ficam salvos no aparelho, em SQLite.
 | RF07 | O app deve permitir jogar o quiz por categoria, informando acerto ou erro a cada resposta e a pontuação final, que soma XP ao perfil do fã e entra no ranking. |
 | RF08 | O app deve permitir publicar posts no feed da comunidade e curtir posts. |
 
-## Status
+## Telas
 
-Em desenvolvimento.
+| Tela | Tipo | O que faz |
+|------|------|-----------|
+| `MainActivity` | Activity | Barra inferior com as abas Início, Quiz, Ranking e Perfil |
+| `FeedFragment` | Aba Início | Feed com fotos e textos, filtro por categoria, curtidas e posts novos chegando |
+| `QuizFragment` | Aba Quiz | Lista de perguntas (RecyclerView + `PerguntaAdapter`), filtro por categoria e partida rápida |
+| `RankingFragment` | Aba Ranking | Membros ordenados por XP |
+| `PerfilFragment` | Aba Perfil | Nível, título, XP, estatísticas e edição do perfil |
+| `FormPerguntaActivity` | Activity | Cadastro, visualização por id, edição e exclusão de pergunta |
+| `JogarQuizActivity` | Activity | Partida de 10 perguntas com placar e resultado |
+| `NovoPostActivity` | Activity | Publicação de post no feed |
+
+A navegação entre a aba Quiz e as telas de pergunta e de partida usa **Intent explícita** (`new Intent(context, FormPerguntaActivity.class)`), com o id da pergunta ou a categoria passados como extra. Todos os layouts são em XML.
+
+## Arquitetura
+
+```
+com.levi.evafans
+├── model/           Pergunta, Post, Membro, Partida (classes simples)
+├── data/            EvaDbHelper (SQLiteOpenHelper), DAOs e BancoException
+├── validacao/       ValidadorPergunta, ValidadorPost e DadosInvalidosException
+├── quiz/            MotorQuiz (regras da partida) e CalculadoraNivel (XP → nível)
+├── simulacao/       Membros e posts simulados da comunidade
+├── dados_iniciais/  91 perguntas iniciais e carga na primeira abertura
+├── util/            Sessao (apelido do usuário) e TempoRelativo ("há 14 minutos")
+└── ui/              Activities, Fragments e Adapters
+```
+
+- **Banco:** `EvaDbHelper` cria as tabelas `perguntas`, `posts`, `membros` e `partidas` em `onCreate` e as recria em `onUpgrade`. Os dados continuam salvos depois de girar a tela e de fechar o app.
+- **SQL seguro:** os DAOs usam `ContentValues` e parâmetros `?`. Nenhum texto digitado pelo usuário é concatenado em comando SQL.
+- **Validação fora da Activity:** as regras ficam em `ValidadorPergunta` e `ValidadorPost`, que são classes Java puras e lançam a exceção própria `DadosInvalidosException`. A tela mostra o erro no campo correspondente.
+- **Erros do banco:** cada DAO captura `SQLException`, registra no Logcat com `Log.e` e lança `BancoException` com uma mensagem amigável, que a tela mostra num `Toast`. O app não fecha sozinho.
+- **Rotação:** a partida em andamento fica num `ViewModel`, e os formulários e filtros guardam o estado em `onSaveInstanceState`.
+
+### Comunidade simulada
+
+Para o feed parecer vivo mesmo sem servidor, o app tem **membros simulados** (misato_k, asuka02, shinji_01, rei00, kaworu_n e outros), criados no próprio aparelho por `SimuladorComunidade`:
+
+- na primeira abertura, o feed já vem com posts de fotos e de texto dos últimos dois dias;
+- ao abrir o app de novo, aparecem os posts que esses membros "fizeram" enquanto ele estava fechado;
+- com o app aberto, chega um post novo a cada 35–70 segundos, e as curtidas e o ranking mudam.
+
+Os textos desses posts são originais, escritos no jeito de cada personagem. A tela de perfil avisa que os outros membros são simulados.
+
+## Matriz de rastreabilidade
+
+| Requisito | Classes principais | Testes JUnit |
+|-----------|--------------------|--------------|
+| RF01 | `FormPerguntaActivity`, `PerguntaDao.inserir`, `ValidadorPergunta` | `ValidadorPerguntaTest.perguntaValidaPassa` |
+| RF02 | `QuizFragment`, `PerguntaAdapter`, `PerguntaDao.listarTodas`, `PerguntaDao.listarPorCategoria` | Teste manual (lista e filtro) |
+| RF03 | `FormPerguntaActivity.carregarPergunta`, `PerguntaDao.buscarPorId` | Teste manual (abrir pergunta) |
+| RF04 | `FormPerguntaActivity.salvar`, `PerguntaDao.atualizar` | Teste manual (editar e salvar) |
+| RF05 | `QuizFragment.aoExcluir`, `FormPerguntaActivity.confirmarExclusao`, `PerguntaDao.excluir` | Teste manual (confirmar e cancelar) |
+| RF06 | `ValidadorPergunta`, `ValidadorPost`, `DadosInvalidosException` | `ValidadorPerguntaTest`: `enunciadoVazioFalha`, `enunciadoCurtoFalha`, `alternativaVaziaFalha`, `alternativasRepetidasFalham`, `indiceCorretoForaDoIntervaloFalha`, `categoriaInvalidaFalha`, `dificuldadeInvalidaFalha`, `apelidoComEspacoFalha` |
+| RF07 | `JogarQuizActivity`, `MotorQuiz`, `CalculadoraNivel`, `PartidaDao`, `MembroDao.somarXp`, `RankingFragment` | `MotorQuizTest` (7 testes), `CalculadoraNivelTest` (4 testes) |
+| RF08 | `FeedFragment`, `PostAdapter`, `NovoPostActivity`, `PostDao`, `SimuladorComunidade`, `TempoRelativo` | `TempoRelativoTest` (3 testes) |
+
+São 23 testes unitários em `app/src/test`.
+
+## Como rodar
+
+1. Clone o repositório e abra a pasta no **Android Studio** (File → Open).
+2. Espere o Gradle sincronizar. O projeto usa Gradle 8.9, compileSdk 35 e minSdk 24.
+3. Rode o app num emulador ou celular com Android 7.0 ou superior (Run ▶).
+4. Para rodar os testes, clique com o botão direito em `app/src/test/java` e escolha **Run 'Tests in java'**, ou rode `./gradlew testDebugUnitTest`.
+
+## Capturas de tela
+
+_A adicionar: capturas das telas Início, Quiz, formulário de pergunta, partida, Ranking e Perfil, na pasta `docs/prints/`._
+
+## Defeito encontrado com o depurador
+
+_A preencher com um defeito real encontrado durante os testes: sintoma, onde estava o problema e como foi corrigido._
+
+## Créditos
+
+- Imagens dos posts: Neon Genesis Evangelion © Khara / Gainax, usadas sem fins comerciais neste projeto acadêmico. A fanart do Kaworu é de @aDistracion e a fanart do Gendo é de autoria desconhecida.
+- Avatares, ícones, banner e cores do app são originais.
