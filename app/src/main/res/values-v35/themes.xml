@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Correção: a partir do Android 15 (API 35) o app é desenhado de ponta a ponta,
+        por baixo da barra de status. Sem isto, o título das telas ficava escondido
+        atrás do relógio e dos ícones do celular.
+    -->
+    <style name="Theme.EvaFans" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/eva_verde</item>
+        <item name="colorOnPrimary">@color/eva_roxo_escuro</item>
+        <item name="colorSecondary">@color/eva_laranja</item>
+        <item name="colorAccent">@color/eva_verde</item>
+        <item name="android:colorBackground">@color/fundo</item>
+        <item name="colorSurface">@color/cartao</item>
+        <item name="colorOnSurface">@color/texto</item>
+        <item name="android:statusBarColor">@color/eva_roxo_escuro</item>
+        <item name="android:navigationBarColor">@color/eva_roxo_escuro</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

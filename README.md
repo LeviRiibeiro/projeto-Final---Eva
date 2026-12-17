@@ -97,11 +97,23 @@ São 23 testes unitários em `app/src/test`.
 
 ## Capturas de tela
 
-_A adicionar: capturas das telas Início, Quiz, formulário de pergunta, partida, Ranking e Perfil, na pasta `docs/prints/`._
+Capturas feitas num celular Android real (POCO X7 Pro), com o APK de depuração.
 
-## Defeito encontrado com o depurador
+| Feed com foto | Feed com patentes | Ranking |
+|---|---|---|
+| ![Feed com foto](docs/prints/01_feed_foto.jpg) | ![Feed com patentes](docs/prints/02_feed_patentes.jpg) | ![Ranking](docs/prints/03_ranking.jpg) |
 
-_A preencher com um defeito real encontrado durante os testes: sintoma, onde estava o problema e como foi corrigido._
+| Perfil | Partida: acerto | Partida: erro |
+|---|---|---|
+| ![Perfil](docs/prints/04_perfil.jpg) | ![Acerto](docs/prints/05_partida_acerto.jpg) | ![Erro](docs/prints/06_partida_erro.jpg) |
+
+## Defeito encontrado e corrigido
+
+**Sintoma:** ao testar o APK num celular com Android 15, o título das telas ficava por baixo da barra de status. Na partida, o texto "Todas · 3 de 10" aparecia encavalado com o relógio, e o mesmo acontecia com o título do banner do feed e do ranking (veja os prints acima, que são de antes da correção).
+
+**Onde estava o problema:** o projeto usa `targetSdk 35`. A partir do Android 15 (API 35), o sistema passa a desenhar todo app de ponta a ponta, inclusive na área da barra de status, e as telas do EvaFans não reservavam espaço para ela.
+
+**Como foi corrigido:** foi criado `res/values-v35/themes.xml`, que mantém o mesmo tema e liga `android:windowOptOutEdgeToEdgeEnforcement`. Assim, nos aparelhos com Android 15 o conteúdo volta a começar abaixo da barra de status. Os aparelhos com versões anteriores não são afetados.
 
 ## Créditos
 
