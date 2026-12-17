@@ -99,4 +99,5 @@ _A preencher com um defeito real encontrado durante os testes: sintoma, onde est
 ## Créditos
 
 - Imagens dos posts: Neon Genesis Evangelion © Khara / Gainax, usadas sem fins comerciais neste projeto acadêmico. A fanart do Kaworu é de @aDistracion e a fanart do Gendo é de autoria desconhecida.
-- Avatares, ícones, banner e cores do app são originais.
+- Ícone do app: máscara do Anjo Sachiel, de Neon Genesis Evangelion © Khara / Gainax.
+- Avatares, ícones das telas, banner e cores do app são originais.
